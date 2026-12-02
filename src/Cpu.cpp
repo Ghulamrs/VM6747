@@ -179,13 +179,33 @@ uint32_t Cpu::address(const Instr &in, const Operand &o, int size, std::vector<P
     return a;
 }
 
-static float asFloat(uint32_t v) { float f; std::memcpy(&f, &v, 4); return f; }
+// **The C67x has no subnormals** (SPRUFE8 2.8.8, 4.3): a subnormal source reads as zero and a subnormal result
+// is flushed to zero, the sign kept - as sim6747 does, and as numeric_limits says since cpp11 1.83
+// (denorm_absent). Until vm6747 1.3 the host's gradual underflow showed through, and the same program printed
+// 1e-310 here and 0 on sim6747.
+static float asFloat(uint32_t v) {
+    if ((v & 0x7f800000u) == 0) v &= 0x80000000u;
+    float f; std::memcpy(&f, &v, 4); return f;
+}
 // A NaN result is the canonical quiet NaN with the sign clear, whichever NaN the host's
 // arithmetic produced: the host varies (Windows gives the sign bit), and a program's output
 // must not depend on where the emulator runs.
-static uint32_t fromFloat(float f) { if (f != f) return 0x7fc00000u; uint32_t v; std::memcpy(&v, &f, 4); return v; }
-static double asDouble(uint64_t v) { double d; std::memcpy(&d, &v, 8); return d; }
-static uint64_t fromDouble(double d) { if (d != d) return 0x7ff8000000000000ULL; uint64_t v; std::memcpy(&v, &d, 8); return v; }
+static uint32_t fromFloat(float f) {
+    if (f != f) return 0x7fc00000u;
+    uint32_t v; std::memcpy(&v, &f, 4);
+    if ((v & 0x7f800000u) == 0) v &= 0x80000000u;
+    return v;
+}
+static double asDouble(uint64_t v) {
+    if ((v & 0x7ff0000000000000ULL) == 0) v &= 0x8000000000000000ULL;
+    double d; std::memcpy(&d, &v, 8); return d;
+}
+static uint64_t fromDouble(double d) {
+    if (d != d) return 0x7ff8000000000000ULL;
+    uint64_t v; std::memcpy(&v, &d, 8);
+    if ((v & 0x7ff0000000000000ULL) == 0) v &= 0x8000000000000000ULL;
+    return v;
+}
 
 static int32_t truncToInt(double d) {
     if (d != d) return 0;
@@ -343,7 +363,8 @@ void Cpu::execute(const Instr &in, std::vector<Pending> &w, bool &branched, uint
     case Op::CMPEQSP: write(w, dst, asFloat(s1) == asFloat(s2), d); return;
     case Op::CMPLTSP: write(w, dst, asFloat(s1) < asFloat(s2), d); return;
     case Op::CMPGTSP: write(w, dst, asFloat(s1) > asFloat(s2), d); return;
-    case Op::ABSSP: write(w, dst, s1 & 0x7fffffffu, d); return;
+    // The absolute value of a subnormal is +0, as the source reads as zero.
+    case Op::ABSSP: write(w, dst, (s1 & 0x7f800000u) == 0 ? 0u : s1 & 0x7fffffffu, d); return;
     case Op::INTSP:  write(w, dst, fromFloat(static_cast<float>(static_cast<int32_t>(s1))), d); return;
     case Op::INTSPU: write(w, dst, fromFloat(static_cast<float>(s1)), d); return;
     case Op::SPINT:   write(w, dst, static_cast<uint32_t>(roundToInt(asFloat(s1))), d); return;
@@ -358,7 +379,7 @@ void Cpu::execute(const Instr &in, std::vector<Pending> &w, bool &branched, uint
     case Op::CMPEQDP: write(w, dst, asDouble(p1) == asDouble(p2), d); return;
     case Op::CMPLTDP: write(w, dst, asDouble(p1) < asDouble(p2), d); return;
     case Op::CMPGTDP: write(w, dst, asDouble(p1) > asDouble(p2), d); return;
-    case Op::ABSDP: writePairSplit(w, dst, p1 & 0x7fffffffffffffffULL, d); return;
+    case Op::ABSDP: writePairSplit(w, dst, (p1 & 0x7ff0000000000000ULL) == 0 ? 0ULL : p1 & 0x7fffffffffffffffULL, d); return;
     case Op::INTDP:  writePairSplit(w, dst, fromDouble(static_cast<double>(static_cast<int32_t>(s1))), d); return;
     case Op::INTDPU: writePairSplit(w, dst, fromDouble(static_cast<double>(s1)), d); return;
     case Op::DPINT:   write(w, dst, static_cast<uint32_t>(roundToInt(asDouble(p1))), d); return;
@@ -493,6 +514,11 @@ void Cpu::loopCycle() {
     // empty, until the SPMASKR in the outer loop's code starts the next invocation (SPRUFE8 7.7.3.2).
     if (L.draining && L.dynlen >= 0 && L.drain >= L.dynlen - L.ii) {
         if (!L.reloadArmed) { loopIdle(); return; }
+        // **The buffer has drained before SPKERNEL's delay has passed** - a short loop, a long fstg (cl6x: SPLOOPD 1
+        // with SPKERNEL 9,0, reloaded by the outer loop's SPMASKR). Program fetch still resumes that many cycles
+        // after the drain began; until 1.4 nothing resumed it, the SPMASKR was never reached and the simulator
+        // stayed in the empty buffer.
+        if (L.kernelDone && !L.fetch) L.fetchIn = L.fetchDelay > L.drain ? L.fetchDelay - L.drain : 0;
         L.draining = false; L.drain = 0;
         for (LoopEntry &e : L.buf) e.valid = false;
     }
@@ -502,6 +528,11 @@ void Cpu::loopCycle() {
         while (!L.cond.empty() && L.cond.begin()->first + 8 < cycle_) L.cond.erase(L.cond.begin());
     }
     if (L.draining && L.kernelDone && !L.fetch && L.drain >= L.fetchDelay) L.fetch = true;
+    if (L.fetchIn >= 0) {
+        if (L.fetch) L.fetchIn = -1;
+        else if (L.fetchIn == 0) { L.fetch = true; L.fetchIn = -1; }
+        else L.fetchIn--;
+    }
 
     // Program memory's packet for this cycle, while it is fetching; a NOP n holds it n cycles.
     std::vector<const Instr *> prog;
