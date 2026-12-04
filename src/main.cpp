@@ -99,7 +99,7 @@ int main(int argc, char **argv) {
         }
         if (a == "--version") {
             // as every program of the toolchain answers it: its name, its number and what it is, then the copyright
-            std::printf("vm6747 1.5 - TMS320C6000 emulator, runs assembly\n\xc2\xa9" "2026 G. R. Akhtar\n");
+            std::printf("vm6747 1.6 - TMS320C6000 emulator, runs assembly\n\xc2\xa9" "2026 G. R. Akhtar\n");
             return 0;
         }
         if (isDirectory(a)) {
