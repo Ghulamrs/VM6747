@@ -1,15 +1,15 @@
-©2026 G. R. Akhtar - VM6747 (C6000 emulator) 1.11
-Release seal, version 1.11, sealed 18-12-2026
+©2026 G. R. Akhtar - VM6747 (C6000 emulator) 1.12
+Release seal, version 1.12, sealed 18-12-2026
 Written by tools/seal; check it with `tools/seal check`.
-CRC32  size  file - 16 files, seal 8C44440F
+CRC32  size  file - 16 files, seal FDA5ACB4
 ------------------------------------------------------------------
 FFA3CCC7     37645  src/Asm.cpp
 7E57EAB1       993  src/Asm.h
 B5D81158     45752  src/Cpu.cpp
 F4E6E216     10611  src/Cpu.h
-7E60A1CB     63778  src/Debug.cpp
-F678E82D      7647  src/Debug.h
-351C138A      8636  src/DebugVm.cpp
+2E27BE2F     69221  src/Debug.cpp
+863CA075      8312  src/Debug.h
+E78202D2      9123  src/DebugVm.cpp
 F055D215       299  src/DebugVm.h
 9E36C25F      8677  src/Devices.h
 3BCCE6F2     11235  src/Isa.cpp
@@ -18,6 +18,6 @@ F055D215       299  src/DebugVm.h
 82C1DAAD      3582  src/Program.h
 4E6743FB     93756  src/Runtime.cpp
 23AFC0A2      4947  src/Runtime.h
-DD08D2F2      8389  src/main.cpp
+186790CE      8389  src/main.cpp
 ------------------------------------------------------------------
 Sealed on 18-12-2026
