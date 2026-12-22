@@ -52,9 +52,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\Expr.cpp" />
     <ClCompile Include="src\Asm.cpp" />
     <ClCompile Include="src\Cpu.cpp" />
     <ClCompile Include="src\Debug.cpp" />
+    <ClCompile Include="src\Demangle.cpp" />
     <ClCompile Include="src\DebugVm.cpp" />
     <ClCompile Include="src\Isa.cpp" />
     <ClCompile Include="src\Runtime.cpp" />

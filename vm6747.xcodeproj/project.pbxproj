@@ -11,6 +11,8 @@
 		8490E3CCF0A6DA33229B310A /* src/Cpu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 9FEFFC0BA0939F7C2DFAD0EB /* src/Cpu.cpp */; };
 		6B41C401E3C32388A87E5CC2 /* src/Debug.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 94BAF9B5DC1232E52BEFBE2A /* src/Debug.cpp */; };
 		CCDDF0CF5B1B15EE3670EF61 /* src/DebugVm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4C48305BE6D7305C189619BF /* src/DebugVm.cpp */; };
+		3849A72F89DBF65FF00CFBD8 /* src/Demangle.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 133281DE46B5287E281EBF87 /* src/Demangle.cpp */; };
+		AE197F8D800E4AD476767715 /* src/Expr.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F3D9ACD7A2968C6165BF80F1 /* src/Expr.cpp */; };
 		E8A47C7A0359B9FD3095780D /* src/Isa.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 66D149B81355B40797CFB02C /* src/Isa.cpp */; };
 		D6BD5290468C316543216511 /* src/Runtime.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 22E3AD51ABBBD62B8F5745F7 /* src/Runtime.cpp */; };
 		82FB134C2E04510C11E7152F /* src/main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8A83F6F86A02471D2FB64DFE /* src/main.cpp */; };
@@ -21,6 +23,8 @@
 		9FEFFC0BA0939F7C2DFAD0EB /* src/Cpu.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = src/Cpu.cpp; sourceTree = "<group>"; };
 		94BAF9B5DC1232E52BEFBE2A /* src/Debug.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = src/Debug.cpp; sourceTree = "<group>"; };
 		4C48305BE6D7305C189619BF /* src/DebugVm.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = src/DebugVm.cpp; sourceTree = "<group>"; };
+		133281DE46B5287E281EBF87 /* src/Demangle.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = src/Demangle.cpp; sourceTree = "<group>"; };
+		F3D9ACD7A2968C6165BF80F1 /* src/Expr.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = src/Expr.cpp; sourceTree = "<group>"; };
 		66D149B81355B40797CFB02C /* src/Isa.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = src/Isa.cpp; sourceTree = "<group>"; };
 		22E3AD51ABBBD62B8F5745F7 /* src/Runtime.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = src/Runtime.cpp; sourceTree = "<group>"; };
 		8A83F6F86A02471D2FB64DFE /* src/main.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = src/main.cpp; sourceTree = "<group>"; };
@@ -60,6 +64,8 @@
 				9FEFFC0BA0939F7C2DFAD0EB /* src/Cpu.cpp */,
 				94BAF9B5DC1232E52BEFBE2A /* src/Debug.cpp */,
 				4C48305BE6D7305C189619BF /* src/DebugVm.cpp */,
+				133281DE46B5287E281EBF87 /* src/Demangle.cpp */,
+				F3D9ACD7A2968C6165BF80F1 /* src/Expr.cpp */,
 				66D149B81355B40797CFB02C /* src/Isa.cpp */,
 				22E3AD51ABBBD62B8F5745F7 /* src/Runtime.cpp */,
 				8A83F6F86A02471D2FB64DFE /* src/main.cpp */,
@@ -155,6 +161,8 @@
 				8490E3CCF0A6DA33229B310A /* src/Cpu.cpp in Sources */,
 				6B41C401E3C32388A87E5CC2 /* src/Debug.cpp in Sources */,
 				CCDDF0CF5B1B15EE3670EF61 /* src/DebugVm.cpp in Sources */,
+				3849A72F89DBF65FF00CFBD8 /* src/Demangle.cpp in Sources */,
+				AE197F8D800E4AD476767715 /* src/Expr.cpp in Sources */,
 				E8A47C7A0359B9FD3095780D /* src/Isa.cpp in Sources */,
 				D6BD5290468C316543216511 /* src/Runtime.cpp in Sources */,
 				82FB134C2E04510C11E7152F /* src/main.cpp in Sources */,
